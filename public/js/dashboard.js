@@ -61,6 +61,12 @@ const dashboard = {
     chart: null,
     viewMode: "grid",
 
+    // ⭐ FAVORITOS (guardados neste browser)
+    favorites: (function () { try { return JSON.parse(localStorage.getItem('silmac-favoritos')) || {}; } catch (e) { return {}; } })(),
+    customTopics: (function () { try { return JSON.parse(localStorage.getItem('silmac-favoritos-topicos')) || []; } catch (e) { return []; } })(),
+    favView: 'todos',      // 'todos' | 'fav' | 'links'
+    favTopic: '',          // '' = todos | '__none__' = sem tópico | nome do tópico
+
     init: async function () {
         initTheme();
 
@@ -438,6 +444,207 @@ const dashboard = {
         this.selectedTicketId = null;
     },
 
+    // ⭐ ───────── FAVORITOS ─────────
+    FAV_DEFAULT_TOPICS: [
+        { n: 'Importante',  c: '#c53030' },
+        { n: 'Seguimento',  c: '#3182ce' },
+        { n: 'Cliente VIP', c: '#c7a46c' },
+        { n: 'Recorrente',  c: '#805ad5' },
+        { n: 'Documentar',  c: '#2f855a' }
+    ],
+    FAV_EXTRA_COLORS: ['#0e7490', '#9a3412', '#4d7c0f', '#be185d', '#4338ca'],
+
+    saveFavs: function () {
+        try {
+            localStorage.setItem('silmac-favoritos', JSON.stringify(this.favorites));
+            localStorage.setItem('silmac-favoritos-topicos', JSON.stringify(this.customTopics));
+        } catch (e) {}
+    },
+
+    allTopics: function () { return this.FAV_DEFAULT_TOPICS.concat(this.customTopics); },
+
+    topicColor: function (name) {
+        const t = this.allTopics().find(x => x.n === name);
+        return t ? t.c : '#8b96a5';
+    },
+
+    toggleFavorite: function (id, e) {
+        let rect = null;
+        if (e) {
+            e.stopPropagation();
+            e.preventDefault();
+            if (e.currentTarget) rect = e.currentTarget.getBoundingClientRect();
+        }
+        const key = String(id);
+        this.closeTopicMenu();
+        if (key in this.favorites) {
+            delete this.favorites[key];
+            this.saveFavs();
+            this.render();
+            return;
+        }
+        this.favorites[key] = '';
+        this.saveFavs();
+        this.render();
+        if (rect) this.showTopicMenu(key, rect);
+    },
+
+    openTopicMenu: function (id, e) {
+        if (e) e.stopPropagation();
+        const rect = (e && e.currentTarget) ? e.currentTarget.getBoundingClientRect() : null;
+        if (rect) this.showTopicMenu(String(id), rect);
+    },
+
+    setTopic: function (key, topic) {
+        this.favorites[key] = topic;
+        this.saveFavs();
+        this.render();
+    },
+
+    closeTopicMenu: function () {
+        const m = document.getElementById('favMenu');
+        if (m) m.remove();
+    },
+
+    showTopicMenu: function (key, rect) {
+        this.closeTopicMenu();
+        const self = this;
+        const current = this.favorites[key];
+
+        const menu = document.createElement('div');
+        menu.className = 'fav-menu';
+        menu.id = 'favMenu';
+        menu.addEventListener('click', ev => ev.stopPropagation());
+
+        const title = document.createElement('div');
+        title.className = 'fav-menu-title';
+        title.textContent = 'Adicionar a um tópico';
+        menu.appendChild(title);
+
+        const addItem = (label, color, fn, active) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'fav-menu-item' + (active ? ' active' : '');
+            const dot = document.createElement('span');
+            dot.className = 'fav-dot';
+            dot.style.background = color;
+            b.appendChild(dot);
+            b.appendChild(document.createTextNode(label));
+            b.addEventListener('click', () => { self.closeTopicMenu(); fn(); });
+            menu.appendChild(b);
+        };
+
+        this.allTopics().forEach(t => addItem(t.n, t.c, () => self.setTopic(key, t.n), current === t.n));
+        addItem('Sem tópico', '#8b96a5', () => self.setTopic(key, ''), current === '');
+
+        const row = document.createElement('div');
+        row.className = 'fav-menu-new';
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.placeholder = 'Novo tópico…';
+        input.maxLength = 30;
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.innerHTML = '<i class="fas fa-plus"></i>';
+        const create = () => {
+            const name = input.value.trim();
+            if (!name) return;
+            const existing = self.allTopics().find(x => x.n.toLowerCase() === name.toLowerCase());
+            let finalName = name;
+            if (existing) {
+                finalName = existing.n;
+            } else {
+                self.customTopics.push({ n: name, c: self.FAV_EXTRA_COLORS[self.customTopics.length % self.FAV_EXTRA_COLORS.length] });
+            }
+            self.closeTopicMenu();
+            self.setTopic(key, finalName);
+        };
+        addBtn.addEventListener('click', create);
+        input.addEventListener('keydown', ev => { if (ev.key === 'Enter') create(); });
+        row.appendChild(input);
+        row.appendChild(addBtn);
+        menu.appendChild(row);
+
+        addItem('Remover dos favoritos', '#c53030', () => {
+            delete self.favorites[key];
+            self.saveFavs();
+            self.render();
+        });
+
+        document.body.appendChild(menu);
+        const w = menu.offsetWidth, h = menu.offsetHeight;
+        const left = Math.min(Math.max(8, rect.right - w), window.innerWidth - w - 8);
+        let top = rect.bottom + 6;
+        if (top + h > window.innerHeight - 8) top = Math.max(8, rect.top - h - 6);
+        menu.style.left = left + 'px';
+        menu.style.top = top + 'px';
+    },
+
+    setFavView: function (v) {
+        this.favView = v;
+        this.favTopic = '';
+        this.render();
+    },
+
+    setFavTopic: function (t) {
+        this.favTopic = t;
+        this.render();
+    },
+
+    renderFavBar: function () {
+        const bar = document.getElementById('favBar');
+        if (!bar) return;
+
+        const ids = new Set(this.tickets.map(t => String(t.id)));
+        const favKeys = Object.keys(this.favorites).filter(k => ids.has(k));
+
+        bar.innerHTML = '';
+        const mk = (cls, html, fn, color) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = cls;
+            b.innerHTML = html;
+            if (color) b.style.setProperty('--tc', color);
+            b.addEventListener('click', fn);
+            bar.appendChild(b);
+            return b;
+        };
+
+        mk('fav-tab' + (this.favView === 'todos' ? ' active' : ''),
+            '<i class="fas fa-list"></i> Todos', () => this.setFavView('todos'));
+        mk('fav-tab fav' + (this.favView === 'fav' ? ' active' : ''),
+            '<i class="fas fa-star"></i> Favoritos <span class="fav-count">' + favKeys.length + '</span>',
+            () => this.setFavView('fav'));
+
+        // 🔗 Aba Links Úteis
+        mk('fav-tab links' + (this.favView === 'links' ? ' active' : ''),
+            '<i class="fas fa-link"></i> Links Úteis',
+            () => this.setFavView('links'));
+
+        if (this.favView !== 'fav') return;
+
+        const sep = document.createElement('span');
+        sep.className = 'fav-sep';
+        bar.appendChild(sep);
+
+        mk('fav-chip' + (!this.favTopic ? ' active' : ''), 'Todos os tópicos', () => this.setFavTopic(''));
+
+        this.allTopics().forEach(t => {
+            const n = favKeys.filter(k => this.favorites[k] === t.n).length;
+            if (!n && this.favTopic !== t.n) return;
+            mk('fav-chip' + (this.favTopic === t.n ? ' active' : ''),
+                '<i class="fas fa-bookmark"></i> ' + escapeHtml(t.n) + ' <span class="fav-count">' + n + '</span>',
+                () => this.setFavTopic(t.n), t.c);
+        });
+
+        const semTopico = favKeys.filter(k => this.favorites[k] === '').length;
+        if (semTopico || this.favTopic === '__none__') {
+            mk('fav-chip' + (this.favTopic === '__none__' ? ' active' : ''),
+                'Sem tópico <span class="fav-count">' + semTopico + '</span>',
+                () => this.setFavTopic('__none__'), '#8b96a5');
+        }
+    },
+
     render: function () {
         const grid = document.getElementById('ticketsGrid');
         if (!grid) return;
@@ -474,7 +681,16 @@ const dashboard = {
                 !priority ||
                 t.prioridade === priority;
 
-            return matchSearch && matchStatus && matchPriority;
+            let matchFav = true;
+            if (this.favView === 'fav') {
+                const ft = this.favorites[String(t.id)];
+                matchFav = ft !== undefined && (
+                    !this.favTopic ||
+                    (this.favTopic === '__none__' ? ft === '' : ft === this.favTopic)
+                );
+            }
+
+            return matchSearch && matchStatus && matchPriority && matchFav;
         });
 
         // 🔥 ORDENAR POR ESTADO → depois por PRIORIDADE
@@ -490,13 +706,22 @@ const dashboard = {
         const badge = document.getElementById('ticketCountBadge');
         if (badge) badge.textContent = filtered.length;
 
+        this.renderFavBar();
+
+        // 🔗 Aba Links Úteis: mostra o painel de links em vez dos tickets
+        if (this.favView === 'links') {
+            if (window.linksModule) linksModule.show();
+            return;
+        }
+        if (window.linksModule) linksModule.hide();
+
         grid.innerHTML = "";
 
         if (filtered.length === 0) {
             grid.innerHTML = `
                 <div class="empty-state">
                     <i class="fas fa-search"></i>
-                    <p>Nenhum ticket encontrado.</p>
+                    <p>${this.favView === 'fav' ? 'Nenhum favorito aqui. Clica na ★ de um ticket para o adicionar.' : 'Nenhum ticket encontrado.'}</p>
                 </div>`;
             return;
         }
@@ -504,14 +729,20 @@ const dashboard = {
         filtered.forEach(t => {
             const pc = (t.prioridade || '').toLowerCase();
             const isResolvido = t.estado === 'Resolvido';
+            const isFav = String(t.id) in this.favorites;
+            const favName = this.favorites[String(t.id)];
+            const favBadge = isFav
+                ? `<span class="fav-topic" style="--tc:${this.topicColor(favName)}" title="Mudar tópico" onclick="dashboard.openTopicMenu(${t.id}, event)"><i class="fas fa-bookmark"></i> ${favName ? escapeHtml(favName) : 'Sem tópico'}</span>`
+                : '';
 
             const div = document.createElement('div');
-            div.className = `ticket-card ${pc}${isResolvido ? ' resolved' : ''}`;
+            div.className = `ticket-card ${pc}${isResolvido ? ' resolved' : ''}${isFav ? ' is-fav' : ''}`;
 
             div.innerHTML = `
                 <div class="ticket-header">
                     <span class="ticket-id">#${escapeHtml(t.id)}</span>
                     <div style="display:flex;align-items:center;gap:6px;">
+                        <button type="button" class="fav-star${isFav ? ' on' : ''}" title="${isFav ? 'Remover dos favoritos' : 'Marcar como favorito'}" onclick="dashboard.toggleFavorite(${t.id}, event)"><i class="fas fa-star"></i></button>
                         ${isResolvido ? `<span class="resolved-badge"><i class="fas fa-check-circle"></i> Resolvido</span>` : ''}
                         <span class="priority-badge ${pc}">
                             ${escapeHtml(t.prioridade)}
@@ -538,7 +769,7 @@ const dashboard = {
                     </select>
                 </div>
 
-                <div class="ticket-type-row">
+                <div class="ticket-type-row">${isFav ? favBadge : ''}
                     <span class="ticket-type-chip">
                         <i class="fas fa-tag"></i> ${escapeHtml(t.motivo || 'Outro')}
                     </span>
@@ -579,7 +810,11 @@ document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
         dashboard.closeSolutionModal();
         dashboard.closeTicketModal();
+        dashboard.closeTopicMenu();
     }
 });
+
+// ⭐ fechar o menu de tópicos ao clicar fora
+document.addEventListener('click', () => dashboard.closeTopicMenu());
 
 window.onload = () => dashboard.init();

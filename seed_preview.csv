@@ -1,0 +1,101 @@
+criado;nome;ilha;departamento;tipo;prioridade;estado;descricao
+2026-09-21 13:03:25;Modi Vaz;Santiago;Comercial;Hardware;Media;Resolvido;PC lento depois da atualização.
+2026-09-22 10:06:35;Célia;São Vicente;Outro;Hardware;Media;Resolvido;Computador muito lento.
+2026-09-22 15:21:33;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;A VPN liga mas tudo fica lento.
+2026-09-23 08:31:39;Eduardo;São Vicente;Contabilidade;Software;Media;Resolvido;Regid não abre.
+2026-09-23 09:40:33;Sandra;Santiago;Outro;Silgest;Baixa;Resolvido;SILGEST dá erro ao abrir.
+2026-09-23 11:42:23;Manuela;São Vicente;RH;Primavera;Media;Resolvido;Primavera dá erro de ligação à base de dados.
+2026-09-23 15:37:25;Joana Mota;Santiago;Financeiro;VPN;Alta;Resolvido;Não consigo trabalhar, VPN lentíssima.
+2026-09-24 10:17:09;Sandra;Santiago;Outro;Senha;Media;Resolvido;Quero mudar a minha password.
+2026-09-24 10:28:34;Joana Mota;Santiago;Financeiro;Senha;Media;Resolvido;Password do Windows não funciona.
+2026-09-24 11:40:26;Modi Vaz;Santiago;Comercial;Hardware;Media;Resolvido;Computador a bloquear com frequência.
+2026-09-24 12:15:46;Jorge;São Vicente;Vigilancia;Hardware;Media;Resolvido;Monitor sem sinal.
+2026-09-25 13:14:32;Jisiano;Santo Antão;Outro;Outro;Baixa;Resolvido;Falta de acesso à troca temporária.
+2026-09-25 13:55:25;Joana Mota;Santiago;Financeiro;VPN;Alta;Resolvido;Pasta partilhada muito lenta via VPN.
+2026-09-25 15:50:17;Mitzy;São Vicente;Comercial;Internet/Rede;Alta;Resolvido;Ligação de rede instável.
+2026-09-28 11:02:40;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;Pasta partilhada muito lenta via VPN.
+2026-09-28 11:58:12;Jisiano;Santo Antão;Outro;Outro;Baixa;Resolvido;Não tenho acesso à pasta trocaDocumentos.
+2026-09-28 13:33:04;Manuela;São Vicente;RH;Primavera;Media;Resolvido;Primavera não abre.
+2026-09-28 16:02:43;Maria Alves;São Vicente;RH;Outro;Baixa;Resolvido;Preciso de organizar a minha conta de email.
+2026-09-29 10:24:01;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;Velocidade da VPN muito baixa.
+2026-09-29 10:33:17;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;Velocidade da VPN muito baixa.
+2026-09-29 10:33:58;Tiziana Aniceto;São Vicente;Financeiro;Outro;Baixa;Resolvido;Ajuda a organizar a caixa de email.
+2026-09-30 10:38:32;Joana Mota;Santiago;Financeiro;VPN;Alta;Resolvido;A VPN demora imenso a ligar.
+2026-09-30 13:54:56;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;VPN muito lenta hoje.
+2026-10-01 08:00:06;Tiziana Aniceto;São Vicente;Financeiro;Outro;Baixa;Resolvido;Emails desapareceram da caixa de entrada.
+2026-10-01 08:27:21;Célia;São Vicente;Outro;Internet/Rede;Alta;Resolvido;Cabo de rede sem ligação.
+2026-10-01 09:13:29;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;A VPN demora imenso a ligar.
+2026-10-01 14:52:03;Jeni;São Vicente;Outro;Hardware;Media;Resolvido;Impressão sai com riscos.
+2026-10-02 08:22:29;Jerry;São Nicolau;Outro;Outro;Baixa;Resolvido;Falta de acesso à troca temporária.
+2026-10-02 09:39:44;Joana Mota;Santiago;Financeiro;VPN;Alta;Resolvido;VPN com muita latência desde manhã.
+2026-10-02 13:17:49;Tiziana Aniceto;São Vicente;Financeiro;Outro;Baixa;Resolvido;Pesquisa do Outlook não encontra nada.
+2026-10-05 16:29:02;Maria Alves;São Vicente;RH;Outro;Baixa;Resolvido;Quero reorganizar as pastas do Outlook.
+2026-10-06 11:16:48;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;Ficheiros da rede demoram a abrir pela VPN.
+2026-10-06 11:19:13;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;Lentidão na VPN o dia todo.
+2026-10-06 15:40:16;Maria Alves;São Vicente;RH;Outro;Baixa;Resolvido;Ajuda a organizar a caixa de email.
+2026-10-07 08:13:40;Natalino;São Vicente;Contabilidade;Software;Media;Resolvido;Não consigo aceder ao Regid.
+2026-10-07 08:58:37;Maria Alves;São Vicente;RH;Outro;Baixa;Resolvido;Emails apagados por engano.
+2026-10-07 09:35:37;Joana Mota;Santiago;Financeiro;VPN;Alta;Resolvido;Velocidade da VPN muito baixa.
+2026-10-07 12:35:16;Modi Vaz;Santiago;Comercial;Email não funciona;Media;Resolvido;Sem conseguir enviar emails.
+2026-10-07 13:31:32;Maria Alves;São Vicente;RH;Outro;Baixa;Resolvido;Pastas de email desorganizadas.
+2026-10-09 15:34:14;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;VPN lenta, o Primavera nem abre.
+2026-10-13 14:03:01;Jisiano;Santo Antão;Outro;Outro;Baixa;Resolvido;Sem acesso à troca temporária.
+2026-10-14 08:11:41;Modi Vaz;Santiago;Comercial;Hardware;Media;Resolvido;Lentidão geral no computador.
+2026-10-14 08:37:44;Cristiano Centeio;Fogo;Outro;Outro;Baixa;Resolvido;Pasta temporária pede credenciais e falha.
+2026-10-14 08:50:39;Maria Alves;São Vicente;RH;Outro;Baixa;Resolvido;Pasta de emails sumiu.
+2026-10-14 09:29:09;Tiziana Aniceto;São Vicente;Financeiro;Outro;Baixa;Resolvido;Preciso de ajuda a arquivar emails.
+2026-10-15 10:02:59;Tiziana Aniceto;São Vicente;Financeiro;Outro;Baixa;Resolvido;Preciso de organizar a minha conta de email.
+2026-10-15 15:08:02;Jerry;São Nicolau;Outro;Outro;Baixa;Resolvido;Acesso negado na troca temporária.
+2026-10-16 13:52:01;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;VPN lenta depois das 10h.
+2026-10-16 14:14:54;Mileidy;São Vicente;RH;Outro;Baixa;Resolvido;Configurar rede e computador novo.
+2026-10-16 15:02:45;Jerry;São Nicolau;Outro;Outro;Baixa;Resolvido;Não tenho acesso à pasta trocaDocumentos.
+2026-10-16 15:58:03;Sandra;Santiago;Outro;VPN;Alta;Resolvido;A VPN demora imenso a ligar.
+2026-10-19 09:02:34;Jisiano;Santo Antão;Outro;Hardware;Media;Resolvido;Impressora sem toner.
+2026-10-19 14:47:52;Sandra;Santiago;Outro;VPN;Alta;Resolvido;Pasta partilhada muito lenta via VPN.
+2026-10-20 13:54:17;Leandro;São Vicente;Outro;Internet/Rede;Alta;Resolvido;Sem acesso à rede interna.
+2026-10-20 13:57:16;Tiziana Aniceto;São Vicente;Financeiro;Hardware;Media;Resolvido;Documentos presos na fila de impressão.
+2026-10-22 12:24:21;Maria Alves;São Vicente;RH;Outro;Baixa;Resolvido;Falta um email importante, não aparece.
+2026-10-23 08:44:33;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;VPN lenta, o Primavera nem abre.
+2026-10-26 12:09:06;Joana Mota;Santiago;Financeiro;VPN;Alta;Resolvido;VPN lenta, o Primavera nem abre.
+2026-10-27 09:00:50;Modi Vaz;Santiago;Comercial;Hardware;Media;Resolvido;Programas demoram a abrir.
+2026-10-27 12:27:13;Mitzy;São Vicente;Comercial;Hardware;Media;Resolvido;PC demora muito a arrancar.
+2026-10-27 13:49:15;Tiziana Aniceto;São Vicente;Financeiro;Outro;Baixa;Resolvido;Não encontro emails antigos.
+2026-10-27 16:27:40;Joana Mota;Santiago;Financeiro;Senha;Media;Resolvido;Não consigo entrar no PC, password esquecida.
+2026-10-28 08:34:16;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;VPN desliga sozinha e está lenta.
+2026-10-29 14:08:36;Cristiano Centeio;Fogo;Outro;Email não funciona;Media;Resolvido;Não recebo emails desde ontem.
+2026-10-29 14:36:53;Cristiano Centeio;Fogo;Outro;Outro;Baixa;Resolvido;Sem ligação à pasta de troca temporária.
+2026-10-30 10:33:01;Maria Alves;São Vicente;RH;Outro;Baixa;Resolvido;Pesquisa do Outlook não encontra nada.
+2026-10-30 16:18:15;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;VPN lenta e a cair de vez em quando.
+2026-11-02 12:49:03;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;VPN lenta e a cair de vez em quando.
+2026-11-03 12:58:36;Maria Alves;São Vicente;RH;Outro;Baixa;Resolvido;Email enviado não aparece em Enviados.
+2026-11-03 15:02:32;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;VPN desliga sozinha e está lenta.
+2026-11-04 11:11:12;Maria Alves;São Vicente;RH;Outro;Baixa;Resolvido;Preciso de ajuda a arquivar emails.
+2026-11-05 11:29:16;Jisiano;Santo Antão;Outro;Outro;Baixa;Resolvido;Preciso de acesso à troca temporária.
+2026-11-05 16:18:55;Jaciana;Santiago;Comercial;Email não funciona;Media;Resolvido;Outlook não liga ao servidor.
+2026-11-09 13:47:25;Cristiano Centeio;Fogo;Outro;Outro;Baixa;Resolvido;Não consigo aceder à pasta temporária.
+2026-11-10 08:03:34;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;VPN muito lenta hoje.
+2026-11-10 08:50:57;Natalino;São Vicente;Contabilidade;Primavera;Media;Resolvido;Sem ligação ao Primavera.
+2026-11-10 10:30:23;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;VPN com muita latência desde manhã.
+2026-11-10 10:38:44;Célia;São Vicente;Outro;Internet/Rede;Alta;Resolvido;Rede muito lenta.
+2026-11-10 15:43:28;Jaciana;Santiago;Comercial;Email não funciona;Media;Resolvido;Outlook pede password sem parar.
+2026-11-11 09:11:54;Tiziana Aniceto;São Vicente;Financeiro;Outro;Baixa;Resolvido;Pastas de email desorganizadas.
+2026-11-11 09:59:02;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;Lentidão na VPN o dia todo.
+2026-11-11 15:47:27;Jaciana;Santiago;Comercial;VPN;Alta;Resolvido;A VPN liga mas tudo fica lento.
+2026-11-12 14:08:20;Jaciana;Santiago;Comercial;Email não funciona;Media;Resolvido;Outlook fica em "a tentar ligar".
+2026-11-13 10:23:49;Anibal;São Vicente;Outro;Outro;Baixa;Resolvido;Não consigo entrar no painel das câmaras.
+2026-11-13 11:08:13;Maria Alves;São Vicente;RH;Outro;Baixa;Resolvido;Não encontro emails antigos.
+2026-11-13 11:48:45;Tiziana Aniceto;São Vicente;Financeiro;Outro;Baixa;Resolvido;Emails apagados por engano.
+2026-11-13 15:36:25;Sandra;Santiago;Outro;VPN;Alta;Resolvido;VPN muito lenta hoje.
+2026-11-16 14:56:40;Joana Mota;Santiago;Financeiro;VPN;Alta;Resolvido;Ficheiros da rede demoram a abrir pela VPN.
+2026-11-16 16:17:53;Jerry;São Nicolau;Outro;Outro;Baixa;Resolvido;Não consigo enviar ficheiros para a troca temporária.
+2026-11-20 14:43:28;Jaciana;Santiago;Comercial;VPN;Alta;Aberto;Não consigo trabalhar, VPN lentíssima.
+2026-11-23 09:43:54;Tiziana Aniceto;São Vicente;Financeiro;Outro;Baixa;Aberto;Pasta de emails sumiu.
+2026-11-23 14:17:49;Eduardo;São Vicente;Contabilidade;Primavera;Media;Aberto;Primavera muito lento.
+2026-11-23 15:11:08;Maria Alves;São Vicente;RH;Outro;Baixa;Aberto;Emails não encontrados na pesquisa.
+2026-11-23 15:49:13;Jerry;São Nicolau;Outro;Outro;Baixa;Aberto;Preciso de acesso à troca temporária.
+2026-11-23 15:51:59;Jaciana;Santiago;Comercial;Email não funciona;Media;Aberto;Email desligado no Outlook.
+2026-11-24 08:06:36;Joana Mota;Santiago;Financeiro;VPN;Alta;Aberto;VPN lenta depois das 10h.
+2026-11-24 15:11:08;Cristiano Centeio;Fogo;Outro;Outro;Baixa;Aberto;Pasta temporária não abre.
+2026-11-25 10:21:47;Otniel;São Vicente;Outro;Internet/Rede;Alta;Aberto;Sem internet no computador.
+2026-11-25 12:15:43;Maria Alves;São Vicente;RH;Outro;Baixa;Aberto;Emails desapareceram da caixa de entrada.
+2026-11-25 15:23:42;Jaciana;Santiago;Comercial;Email não funciona;Media;Aberto;Emails não chegam à caixa de entrada.

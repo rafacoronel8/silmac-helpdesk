@@ -6,6 +6,7 @@ const path = require('path');
 const bcrypt = require('bcryptjs');
 const session = require('express-session');
 const rateLimit = require('express-rate-limit');
+const { registarRotasExportacao } = require('./exportTickets');
 //const helmet = require('helmet');
 
 const app = express();
@@ -193,6 +194,83 @@ app.delete('/materials/:id', requireAuth, (req, res) => {
 });
 
 // =======================
+// LINKS ÚTEIS
+// =======================
+function validarLink(body) {
+    const titulo = String(body.titulo || '').trim().slice(0, 120);
+    const categoria = String(body.categoria || '').trim().slice(0, 60);
+    const descricao = String(body.descricao || '').trim().slice(0, 500);
+    let url = String(body.url || '').trim().slice(0, 500);
+
+    if (!titulo || !url || !categoria) return { erro: 'Preenche título, URL e categoria.' };
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    try {
+        const u = new URL(url);
+        if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Error();
+    } catch {
+        return { erro: 'URL inválido.' };
+    }
+    return { titulo, url, descricao: descricao || null, categoria };
+}
+
+app.get('/api/links', requireAuth, (req, res) => {
+    db.query(
+        'SELECT id, titulo, url, descricao, categoria, criado_por FROM links_uteis ORDER BY categoria, titulo',
+        (err, rows) => {
+            if (err) {
+                console.error('Erro ao listar links:', err);
+                return res.status(500).json({ error: 'Erro ao listar links' });
+            }
+            res.json(rows);
+        }
+    );
+});
+
+app.post('/api/links', requireAuth, (req, res) => {
+    const v = validarLink(req.body);
+    if (v.erro) return res.status(400).json({ error: v.erro });
+
+    db.query(
+        'INSERT INTO links_uteis (titulo, url, descricao, categoria, criado_por) VALUES (?,?,?,?,?)',
+        [v.titulo, v.url, v.descricao, v.categoria, req.session.username || null],
+        (err, result) => {
+            if (err) {
+                console.error('Erro ao criar link:', err);
+                return res.status(500).json({ error: 'Erro ao criar link' });
+            }
+            res.json({ success: true, id: result.insertId });
+        }
+    );
+});
+
+app.put('/api/links/:id', requireAuth, (req, res) => {
+    const v = validarLink(req.body);
+    if (v.erro) return res.status(400).json({ error: v.erro });
+
+    db.query(
+        'UPDATE links_uteis SET titulo=?, url=?, descricao=?, categoria=? WHERE id=?',
+        [v.titulo, v.url, v.descricao, v.categoria, req.params.id],
+        (err) => {
+            if (err) {
+                console.error('Erro ao atualizar link:', err);
+                return res.status(500).json({ error: 'Erro ao atualizar link' });
+            }
+            res.json({ success: true });
+        }
+    );
+});
+
+app.delete('/api/links/:id', requireAuth, (req, res) => {
+    db.query('DELETE FROM links_uteis WHERE id = ?', [req.params.id], (err) => {
+        if (err) {
+            console.error('Erro ao apagar link:', err);
+            return res.status(500).json({ error: 'Erro ao apagar link' });
+        }
+        res.json({ success: true });
+    });
+});
+
+// =======================
 // DASHBOARD (PROTEGIDO)
 // =======================
 app.get('/dashboard', requireAuth, (req, res) => {
@@ -318,6 +396,16 @@ app.delete('/tickets/:id', requireAuth, (req, res) => {
         }
     );
 });
+
+// =======================
+// EXPORTAR TICKETS (Excel / Word / PDF)
+// =======================
+registarRotasExportacao(app, db, requireAuth);
+
+// =======================
+// MARCAÇÕES DE TRABALHOS + SERVIÇOS (visitas técnicas / fichas de assistência)
+// =======================
+require('./marcacoesServicos').registarRotas(app, db, requireAuth);
 
 // =======================
 // SERVER

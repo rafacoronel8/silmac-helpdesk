@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Silmac Help Desk</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <link rel="icon" type="image/x-icon" href="images/silmac.ico">
+    <link rel="stylesheet" href="/css/styleDashboard.css">
+    <link rel="stylesheet" href="/css/favoritos.css">
+    <link rel="stylesheet" href="/css/links.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/" class="nav-brand">
+            <div class="icon-wrap"><i class="fas fa-headset"></i></div>
+            Silmac Help Desk
+        </a>
+        <div class="nav-tabs">
+            <a href="/" class="nav-tab"><i class="fas fa-ticket-alt"></i> Criar Ticket</a>
+            <a href="/dashboard" class="nav-tab active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <button class="theme-toggle" id="themeToggle" onclick="dashboard.toggleTheme()" title="Alternar modo escuro">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="page">
+
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Dashboard de Tickets</h1>
+            <p class="page-subtitle">Gestão de suporte técnico — Silmac</p>
+        </div>
+        <div class="page-header-actions">
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                Atualização automática
+            </div>
+            <button class="btn-new-ticket" onclick="dashboard.openTicketModal()">
+                <i class="fas fa-plus"></i>
+                Novo Ticket
+            </button>
+            <!-- EXPORTAR TICKETS (Excel / Word / PDF) -->
+            <div class="exp-wrap" id="expWrap">
+                <button type="button" class="btn-new-ticket exp-btn" id="expBtn">
+                    <i class="fas fa-file-export"></i>
+                    Exportar
+                    <i class="fas fa-chevron-down" style="font-size:10px;"></i>
+                </button>
+                <div class="exp-menu" id="expMenu">
+                    <div class="exp-periodo">
+                        <div class="exp-label"><i class="fas fa-calendar-alt"></i> O que exportar?</div>
+                        <div class="exp-row">
+                            <select id="expMes" aria-label="Período">
+                                <option value="">Todos os tickets</option>
+                                <option value="01">Janeiro</option>
+                                <option value="02">Fevereiro</option>
+                                <option value="03">Março</option>
+                                <option value="04">Abril</option>
+                                <option value="05">Maio</option>
+                                <option value="06">Junho</option>
+                                <option value="07">Julho</option>
+                                <option value="08">Agosto</option>
+                                <option value="09">Setembro</option>
+                                <option value="10">Outubro</option>
+                                <option value="11">Novembro</option>
+                                <option value="12">Dezembro</option>
+                            </select>
+                            <select id="expAno" aria-label="Ano" disabled></select>
+                        </div>
+                        <div class="exp-hint" id="expHint">A exportar: todos os tickets</div>
+                    </div>
+                    <a class="exp-item exp-xlsx" data-base="/tickets/export/xlsx" href="/tickets/export/xlsx">
+                        <i class="fas fa-file-excel"></i><span>Excel (.xlsx)<small>Resumo + lista com filtros</small></span>
+                    </a>
+                    <a class="exp-item exp-docx" data-base="/tickets/export/docx" href="/tickets/export/docx">
+                        <i class="fas fa-file-word"></i><span>Word (.docx)<small>Relatório para editar e imprimir</small></span>
+                    </a>
+                    <a class="exp-item exp-pdf" data-base="/tickets/export/pdf" href="/tickets/export/pdf">
+                        <i class="fas fa-file-pdf"></i><span>PDF (.pdf)<small>Relatório com gráficos</small></span>
+                    </a>
+                </div>
+            </div>
+            <style>
+                .exp-wrap { position: relative; display: inline-block; }
+                .exp-menu {
+                    display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 1000; min-width: 290px;
+                    background: #fff; border: 1px solid #DDE3EA; border-top: 3px solid #C8A165; border-radius: 10px;
+                    box-shadow: 0 10px 30px rgba(16,24,40,.22); overflow: hidden; text-align: left;
+                }
+                .exp-wrap.open .exp-menu { display: block; }
+                .exp-periodo { padding: 14px 16px; background: #F8FAFC; border-bottom: 1px solid #E4E7EC; }
+                .exp-label { font-size: 12px; font-weight: 600; color: #0B2A45; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .4px; }
+                .exp-label i { color: #C8A165; margin-right: 6px; }
+                .exp-row { display: flex; gap: 8px; }
+                .exp-row select {
+                    flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid #D0D5DD; border-radius: 8px;
+                    background: #fff; color: #1D2939; font-size: 13px; font-family: inherit;
+                }
+                .exp-row select:disabled { background: #F2F4F7; color: #98A2B3; }
+                #expAno { max-width: 86px; }
+                .exp-hint { margin-top: 8px; font-size: 12px; color: #667085; }
+                .exp-item {
+                    display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+                    color: #1D2939; text-decoration: none; font-size: 14px; border-bottom: 1px solid #F2F4F7;
+                }
+                .exp-item:last-child { border-bottom: 0; }
+                .exp-item:hover { background: #F3F5F8; }
+                .exp-item i { font-size: 20px; width: 22px; text-align: center; }
+                .exp-item small { display: block; color: #667085; font-size: 12px; margin-top: 1px; }
+                .exp-xlsx i { color: #1E7B3F; } .exp-docx i { color: #1D4ED8; } .exp-pdf i { color: #B42318; }
+            </style>
+            <script>
+                (function () {
+                    var wrap = document.getElementById('expWrap');
+                    var btn = document.getElementById('expBtn');
+                    var menu = document.getElementById('expMenu');
+                    var selMes = document.getElementById('expMes');
+                    var selAno = document.getElementById('expAno');
+                    var hint = document.getElementById('expHint');
+                    var NOMES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+
+                    var anoAtual = new Date().getFullYear();
+                    for (var a = anoAtual; a >= anoAtual - 3; a--) {
+                        var o = document.createElement('option');
+                        o.value = a; o.textContent = a;
+                        selAno.appendChild(o);
+                    }
+
+                    function atualizar() {
+                        var escolheuMes = selMes.value !== '';
+                        selAno.disabled = !escolheuMes;
+                        var qs = escolheuMes ? '?mes=' + selAno.value + '-' + selMes.value : '';
+                        hint.textContent = escolheuMes
+                            ? 'A exportar: ' + NOMES[parseInt(selMes.value, 10) - 1] + ' de ' + selAno.value
+                            : 'A exportar: todos os tickets';
+                        wrap.querySelectorAll('.exp-item').forEach(function (a) {
+                            a.href = a.getAttribute('data-base') + qs;
+                        });
+                    }
+                    selMes.addEventListener('change', atualizar);
+                    selAno.addEventListener('change', atualizar);
+                    atualizar();
+
+                    btn.addEventListener('click', function (e) { e.stopPropagation(); wrap.classList.toggle('open'); });
+                    menu.addEventListener('click', function (e) { e.stopPropagation(); });
+                    document.addEventListener('click', function () { wrap.classList.remove('open'); });
+                    wrap.querySelectorAll('.exp-item').forEach(function (a) {
+                        a.addEventListener('click', function () {
+                            var antes = btn.innerHTML;
+                            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> A gerar...';
+                            setTimeout(function () { btn.innerHTML = antes; wrap.classList.remove('open'); }, 4000);
+                        });
+                    });
+                })();
+            </script>
+            <!-- /EXPORTAR TICKETS -->
+        </div>
+    </div>
+
+    <!-- ===========================
+         MINI DASHBOARD / INSIGHTS
+    =========================== -->
+    <div class="insights-grid">
+        <div class="insight-card today">
+            <div class="insight-icon"><i class="fas fa-calendar-day"></i></div>
+            <div>
+                <div class="insight-label">Tickets Hoje</div>
+                <div class="insight-value" id="todayCount">0</div>
+            </div>
+        </div>
+        <div class="insight-card top-user">
+            <div class="insight-icon"><i class="fas fa-crown"></i></div>
+            <div>
+                <div class="insight-label">Mais Pedidos</div>
+                <div class="insight-value" id="topUserName">—</div>
+                <div class="insight-sub" id="topUserCount"></div>
+            </div>
+        </div>
+        <div class="insight-card milestone">
+            <div class="insight-icon"><i class="fas fa-trophy"></i></div>
+            <div>
+                <div class="insight-label">Resolvidos (Meta)</div>
+                <div class="insight-value" id="milestoneProgress">0 / 50</div>
+                <div class="insight-sub" id="milestoneSub">Próximo prémio a caminho</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card alta">
+            <div class="label"><span class="dot"></span> Alta</div>
+            <div class="value" id="highCount">0</div>
+        </div>
+        <div class="stat-card media">
+            <div class="label"><span class="dot"></span> Média</div>
+            <div class="value" id="mediumCount">0</div>
+        </div>
+        <div class="stat-card baixa">
+            <div class="label"><span class="dot"></span> Baixa</div>
+            <div class="value" id="lowCount">0</div>
+        </div>
+        <div class="stat-card resolved">
+            <div class="label"><i class="fas fa-check" style="font-size:10px;"></i> Resolvidos</div>
+            <div class="value" id="resolvedCount">0</div>
+        </div>
+        <div class="stat-card andamento">
+            <div class="label"><span class="dot" style="background:var(--accent2)"></span> Em Andamento</div>
+            <div class="value" id="andamentoCount">0</div>
+        </div>
+        <div class="stat-card aberto">
+            <div class="label"><span class="dot" style="background:#3182ce"></span> Abertos</div>
+            <div class="value" id="abertoCount">0</div>
+        </div>
+    </div>
+
+    <div class="dashboard-body">
+
+        <div class="panel">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <i class="fas fa-list" style="color:var(--accent); font-size:14px;"></i>
+                    Todos os Tickets
+                    <span class="panel-count" id="ticketCountBadge">0</span>
+                </div>
+                <div class="filters">
+                    <div class="search-wrap">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Pesquisar tickets...">
+                    </div>
+                    <select id="filterStatus">
+                        <option value="">Todos os estados</option>
+                        <option value="Aberto">Aberto</option>
+                        <option value="Em Andamento">Em Andamento</option>
+                        <option value="Resolvido">Resolvido</option>
+                    </select>
+                    <select id="filterPriority">
+                        <option value="">Todas as prioridades</option>
+                        <option value="Alta">Alta</option>
+                        <option value="Media">Média</option>
+                        <option value="Baixa">Baixa</option>
+                    </select>
+                    <button class="view-btn" onclick="dashboard.toggleView()">
+                        <i class="fas fa-th-large"></i>
+                        <span id="viewLabel">Grid</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- FAVORITOS: abas Todos / Favoritos / Links Úteis + chips de tópicos (preenchido pelo dashboard.js) -->
+            <div class="fav-bar" id="favBar"></div>
+
+            <div class="tickets-body">
+                <div class="tickets-grid" id="ticketsGrid">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>A carregar tickets...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="chart-panel">
+                <h3><i class="fas fa-chart-pie" style="color:var(--accent);"></i>Por Prioridade</h3>
+                <div class="chart-wrap">
+                    <canvas id="priorityChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-panel">
+                <h3><i class="fas fa-ranking-star" style="color:var(--accent);"></i>Top Utilizadores</h3>
+                <div class="ranking-list" id="rankingList">
+                    <div class="insight-sub">Sem dados ainda.</div>
+                </div>
+            </div>
+            <div class="chart-panel">
+                <h3><i class="fas fa-info-circle" style="color:var(--accent);"></i>Legenda</h3>
+                <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
+                    <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                        <span style="width:9px;height:9px;border-radius:50%;background:var(--alta);flex-shrink:0;"></span>
+                        <span style="color:var(--muted);">Alta — Urgente</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                        <span style="width:9px;height:9px;border-radius:50%;background:var(--media);flex-shrink:0;"></span>
+                        <span style="color:var(--muted);">Média — Normal</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                        <span style="width:9px;height:9px;border-radius:50%;background:var(--baixa);flex-shrink:0;"></span>
+                        <span style="color:var(--muted);">Baixa — Quando possível</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===========================
+         MATERIAIS SECTION
+    =========================== -->
+    <div class="materials-section">
+
+        <div class="materials-header">
+            <div>
+                <h2 class="materials-title">
+                    <i class="fas fa-boxes" style="color:var(--accent);"></i>
+                    Requisição de Materiais
+                </h2>
+                <p class="materials-subtitle">Registo de materiais e equipamentos necessários</p>
+            </div>
+            <button class="btn-add-material" onclick="materialsModule.openModal()">
+                <i class="fas fa-plus"></i>
+                Nova Requisição
+            </button>
+        </div>
+
+        <!-- MATERIAL QUICK PICKER -->
+        <div class="material-picker-row">
+            <p class="picker-label">Selecionar material rapidamente:</p>
+            <div class="material-chips" id="materialChips">
+
+                <!-- Cabos -->
+                <button class="chip" onclick="materialsModule.quickSelect('Cabo HDMI')" title="Cabo HDMI">
+                    <i class="fas fa-tv chip-icon"></i><span>Cabo HDMI</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Cabo de Rede (RJ45)')" title="Cabo de Rede">
+                    <i class="fas fa-network-wired chip-icon"></i><span>Cabo Rede</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Cabo USB')" title="Cabo USB">
+                    <i class="fab fa-usb chip-icon"></i><span>Cabo USB</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Cabo VGA')" title="Cabo VGA">
+                    <i class="fas fa-tv chip-icon"></i><span>Cabo VGA</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Cabo DisplayPort')" title="Cabo DisplayPort">
+                    <i class="fas fa-tv chip-icon"></i><span>DisplayPort</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Cabo de Alimentação')" title="Cabo de Alimentação">
+                    <i class="fas fa-plug chip-icon"></i><span>Alimentação</span>
+                </button>
+
+                <!-- Periféricos -->
+                <button class="chip" onclick="materialsModule.quickSelect('Teclado')" title="Teclado">
+                    <i class="fas fa-keyboard chip-icon"></i><span>Teclado</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Rato / Mouse')" title="Rato">
+                    <i class="fas fa-mouse chip-icon"></i><span>Rato</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Monitor')" title="Monitor">
+                    <i class="fas fa-desktop chip-icon"></i><span>Monitor</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Impressora')" title="Impressora">
+                    <i class="fas fa-print chip-icon"></i><span>Impressora</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Tinteiro / Toner')" title="Tinteiro">
+                    <i class="fas fa-fill-drip chip-icon"></i><span>Tinteiro</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Headset / Auriculares')" title="Headset">
+                    <i class="fas fa-headphones chip-icon"></i><span>Headset</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Webcam')" title="Webcam">
+                    <i class="fas fa-camera chip-icon"></i><span>Webcam</span>
+                </button>
+
+                <!-- Rede & Infraestrutura -->
+                <button class="chip" onclick="materialsModule.quickSelect('Switch de Rede')" title="Switch">
+                    <i class="fas fa-random chip-icon"></i><span>Switch</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Router / Access Point')" title="Router">
+                    <i class="fas fa-wifi chip-icon"></i><span>Router/AP</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Patch Panel')" title="Patch Panel">
+                    <i class="fas fa-sitemap chip-icon"></i><span>Patch Panel</span>
+                </button>
+
+                <!-- Hardware -->
+                <button class="chip" onclick="materialsModule.quickSelect('Memória RAM')" title="RAM">
+                    <i class="fas fa-memory chip-icon"></i><span>RAM</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Disco SSD')" title="SSD">
+                    <i class="fas fa-hdd chip-icon"></i><span>SSD</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Disco HDD Externo')" title="HDD">
+                    <i class="fas fa-hdd chip-icon"></i><span>HDD Externo</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Pen Drive / USB')" title="Pen Drive">
+                    <i class="fas fa-save chip-icon"></i><span>Pen Drive</span>
+                </button>
+                <button class="chip" onclick="materialsModule.quickSelect('Bateria / UPS')" title="Bateria">
+                    <i class="fas fa-battery-three-quarters chip-icon"></i><span>UPS/Bateria</span>
+                </button>
+
+                <!-- Outros -->
+                <button class="chip" onclick="materialsModule.quickSelect('Outro')" title="Outro">
+                    <i class="fas fa-box chip-icon"></i><span>Outro</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MATERIALS TABLE -->
+        <div class="materials-table-wrap panel">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <i class="fas fa-clipboard-list" style="color:var(--accent); font-size:14px;"></i>
+                    Requisições Registadas
+                    <span class="panel-count" id="materialCountBadge">0</span>
+                </div>
+                <div class="filters">
+                    <div class="search-wrap">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="materialSearch" placeholder="Pesquisar materiais..." oninput="materialsModule.render()">
+                    </div>
+                    <select id="materialFilterUrgencia" onchange="materialsModule.render()">
+                        <option value="">Todas as urgências</option>
+                        <option value="Urgente">Urgente</option>
+                        <option value="Normal">Normal</option>
+                        <option value="Baixa">Baixa</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="overflow-x:auto;">
+                <table class="materials-table" id="materialsTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Material</th>
+                            <th>Departamento</th>
+                            <th>Urgência</th>
+                            <th>Requisitado por</th>
+                            <th>Data</th>
+                            <th>Estado</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="materialsBody">
+                        <tr>
+                            <td colspan="8" class="table-empty">
+                                <i class="fas fa-box-open"></i>
+                                <p>Nenhuma requisição registada.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- SOLUTION MODAL -->
+<div id="solutionModal" class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-title">
+            <i class="fas fa-check-circle" style="color:var(--success);margin-right:8px;"></i>
+            Resolver Ticket
+        </div>
+        <textarea id="solutionText" placeholder="Descreve a solução aplicada..."></textarea>
+        <div class="modal-actions">
+            <button class="btn-primary" onclick="dashboard.saveSolution()">
+                <i class="fas fa-save"></i> Guardar Solução
+            </button>
+            <button class="btn-cancel" onclick="dashboard.closeSolutionModal()">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MATERIAL MODAL -->
+<div id="materialModal" class="modal-overlay">
+    <div class="modal-card modal-card-wide">
+        <div class="modal-title">
+            <i class="fas fa-boxes" style="color:var(--accent);margin-right:8px;"></i>
+            Nova Requisição de Material
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group form-group-full">
+                <label>Material <span class="req">*</span></label>
+                <div class="material-input-wrap">
+                    <input type="text" id="matMaterial" placeholder="Ex: Cabo HDMI, Teclado, Memória RAM...">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Departamento <span class="req">*</span></label>
+                <select id="matDepartamento">
+                    <option value="">Selecionar departamento</option>
+                    <option>Direção Geral</option>
+                    <option>Comercial</option>
+                    <option>Contabilidade</option>
+                    <option>Financeiro</option>
+                    <option>Informática / TI</option>
+                    <option>Gestao HSSG</option>
+                    <option>Vigilancia Humana</option>
+                    <option>Recursos Humanos</option>
+                    <option>Recepcao</option>
+                    <option>Outro</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Urgência <span class="req">*</span></label>
+                <div class="urgencia-btns" id="urgenciaBtns">
+                    <button type="button" class="urgencia-btn urgente" onclick="materialsModule.setUrgencia('Urgente', this)">
+                        <i class="fas fa-fire"></i> Urgente
+                    </button>
+                    <button type="button" class="urgencia-btn normal active" onclick="materialsModule.setUrgencia('Normal', this)">
+                        <i class="fas fa-clock"></i> Normal
+                    </button>
+                    <button type="button" class="urgencia-btn baixa" onclick="materialsModule.setUrgencia('Baixa', this)">
+                        <i class="fas fa-leaf"></i> Baixa
+                    </button>
+                </div>
+                <input type="hidden" id="matUrgencia" value="Normal">
+            </div>
+
+            <div class="form-group">
+                <label>Nome do requisitante <span class="req">*</span></label>
+                <input type="text" id="matNome" placeholder="Nome completo">
+            </div>
+
+            <div class="form-group">
+                <label>Quantidade</label>
+                <input type="number" id="matQuantidade" placeholder="1" min="1" value="1">
+            </div>
+
+            <div class="form-group form-group-full">
+                <label>Observações</label>
+                <textarea id="matObservacoes" placeholder="Detalhes adicionais sobre o material necessário..." rows="3"></textarea>
+            </div>
+        </div>
+
+        <div class="modal-actions" style="margin-top:8px;">
+            <button class="btn-primary" onclick="materialsModule.save()">
+                <i class="fas fa-save"></i> Guardar Requisição
+            </button>
+            <button class="btn-cancel" onclick="materialsModule.closeModal()">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<!-- NEW TICKET MODAL -->
+<div id="ticketModal" class="modal-overlay">
+    <div class="modal-card modal-card-wide">
+        <div class="modal-title">
+            <i class="fas fa-ticket-alt" style="color:var(--accent);margin-right:8px;"></i>
+            Novo Ticket
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Nome completo <span class="req">*</span></label>
+                <input type="text" id="tkNome" placeholder="Ex: João Silva">
+            </div>
+            <div class="form-group">
+                <label>Contacto</label>
+                <input type="text" id="tkContacto" placeholder="Ex: 991 23 57">
+            </div>
+
+            <div class="form-group">
+                <label>Nº AnyDesk</label>
+                <input type="text" id="tkAnydesk" placeholder="Ex: 123 456 789" inputmode="numeric">
+            </div>
+            <div class="form-group">
+                <label>Departamento</label>
+                <select id="tkDepartamento">
+                    <option value="">— Selecionar —</option>
+                    <option value="RH">RH</option>
+                    <option value="Recepcao">Receção</option>
+                    <option value="Contabilidade">Contabilidade</option>
+                    <option value="Gestor HSSG">Gestão</option>
+                    <option value="Financeiro">Financeiro</option>
+                    <option value="Vendas">Vendas</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="TI">TI</option>
+                    <option value="Geral">Direção Geral</option>
+                    <option value="Vigilancia">Vigilância Humana</option>
+                    <option value="Comercial">Comercial</option>
+                    <option value="Outro">Outro</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Ilha <span class="req">*</span></label>
+                <select id="tkIlha">
+                    <option value="">— Selecionar —</option>
+                    <option value="Santo Antão">Santo Antão</option>
+                    <option value="São Vicente">São Vicente</option>
+                    <option value="Sal">Sal</option>
+                    <option value="Boa Vista">Boa Vista</option>
+                    <option value="Maio">Maio</option>
+                    <option value="Santiago">Santiago</option>
+                    <option value="Fogo">Fogo</option>
+                    <option value="Brava">Brava</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Tipo de problema <span class="req">*</span></label>
+                <select id="tkCategory">
+                    <option value="">— Selecionar —</option>
+                    <option value="Email não funciona|Media">Email não funciona</option>
+                    <option value="Email suspeito|Alta">Email Suspeito</option>
+                    <option value="Issues Backup|Alta">Backup</option>
+                    <option value="Internet/Rede|Alta">Internet / Rede não funciona</option>
+                    <option value="Software|Media">Programa não abre</option>
+                    <option value="Hardware|Media">Hardware / Impressora</option>
+                    <option value="Senha|Media">Esqueci a senha</option>
+                    <option value="VPN|Alta">VPN não conecta</option>
+                    <option value="Office|Media">Office desatualizado</option>
+                    <option value="Telefone|Baixa">Telefone</option>
+                    <option value="Primavera|Media">Primavera</option>
+                    <option value="Documento|Baixa">Ajuda com documento</option>
+                    <option value="Silgest|Baixa">Silgest</option>
+                    <option value="Outro|Baixa">Outro problema</option>
+                </select>
+            </div>
+
+            <div class="form-group form-group-full">
+                <label>Descrição</label>
+                <textarea id="tkDescricao" placeholder="Descreve o problema com mais detalhe..." rows="3"></textarea>
+            </div>
+        </div>
+
+        <div class="modal-actions" style="margin-top:8px;">
+            <button class="btn-primary" onclick="dashboard.submitTicket()">
+                <i class="fas fa-paper-plane"></i> Criar Ticket
+            </button>
+            <button class="btn-cancel" onclick="dashboard.closeTicketModal()">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MILESTONE TOAST -->
+<div class="milestone-toast" id="milestoneToast">
+    <div class="milestone-emoji">🏆</div>
+    <div>
+        <div class="milestone-title" id="milestoneToastTitle">Parabéns, equipa!</div>
+        <div class="milestone-sub" id="milestoneToastSub"></div>
+    </div>
+</div>
+
+<script src="/js/dashboard.js"></script>
+<script src="/js/materials.js"></script>
+<script src="/js/links.js"></script>
+
+</body>
+</html>

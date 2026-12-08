@@ -1,0 +1,130 @@
+/* ===========================
+   LINKS ÚTEIS
+   Carregar DEPOIS de favoritos.css
+=========================== */
+
+.fav-tab.links i { color: var(--accent); }
+.fav-tab.links.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.fav-tab.links.active i { color: #fff; }
+
+.lk-panel { padding: 16px 20px 20px; }
+
+.lk-top { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+
+.lk-search { position: relative; flex: 1; min-width: 200px; }
+.lk-search i {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-size: 13px;
+}
+.lk-search input { padding-left: 34px; }
+
+.lk-panel input[type="text"],
+.lk-panel textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: var(--font);
+    background: #fafbfc;
+    color: var(--text);
+}
+.lk-panel input:focus,
+.lk-panel textarea:focus { outline: none; border-color: var(--accent); }
+.lk-panel textarea { resize: vertical; }
+
+.lk-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 9px 16px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 13px; font-weight: 500; font-family: var(--font);
+    cursor: pointer;
+    transition: filter 0.15s;
+}
+.lk-btn:hover { filter: brightness(1.12); }
+.lk-btn.sec { background: transparent; color: var(--text); border-color: var(--border); }
+
+/* formulário */
+.lk-form {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 10px;
+}
+.lk-form.open { display: grid; }
+.lk-full { grid-column: 1 / -1; }
+.lk-field label {
+    display: block; margin-bottom: 5px;
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--muted);
+}
+.lk-form-actions { display: flex; gap: 8px; }
+
+/* categorias */
+.lk-cat { margin-bottom: 22px; }
+.lk-cat h4 {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 10px;
+    font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+}
+.lk-cat h4 i { color: var(--accent); }
+.lk-n {
+    background: rgba(127, 127, 127, 0.15);
+    border-radius: 10px; padding: 0 8px;
+    font-size: 11px; font-weight: 700; color: var(--muted);
+}
+
+.lk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+
+.lk-card {
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: box-shadow 0.15s, border-color 0.15s;
+}
+.lk-card:hover { border-color: var(--accent); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1); }
+
+.lk-title {
+    font-size: 14px; font-weight: 600;
+    color: var(--text); text-decoration: none; word-break: break-word;
+}
+.lk-title i { font-size: 11px; color: var(--accent); margin-right: 4px; }
+.lk-title:hover { color: var(--accent); }
+
+.lk-desc { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.lk-url { font-size: 11px; color: var(--muted); opacity: 0.7; word-break: break-all; }
+
+.lk-actions { display: flex; gap: 14px; margin-top: auto; padding-top: 6px; }
+.lk-actions button {
+    background: none; border: 0; padding: 0;
+    font-size: 12px; font-family: var(--font);
+    color: var(--muted); cursor: pointer;
+}
+.lk-actions button:hover { color: var(--accent); }
+
+.lk-empty { text-align: center; padding: 36px 10px; color: var(--muted); }
+.lk-empty i { font-size: 30px; margin-bottom: 10px; }
+
+[data-theme="dark"] .lk-panel input[type="text"],
+[data-theme="dark"] .lk-panel textarea { background-color: #232a35; }
+
+@media (max-width: 768px) {
+    .lk-panel { padding: 12px 14px 16px; }
+    .lk-form { grid-template-columns: 1fr; }
+}
